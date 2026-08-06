@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/sanjudhritlahre/students-api/internal/config"
+	"github.com/sanjudhritlahre/students-api/internal/http/handlers/student"
 )
 
 func main() {
@@ -22,9 +23,7 @@ func main() {
 	// Setting Up Routers
 	router := http.NewServeMux()
 
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Welcome to Students Api!"))
-	})
+	router.HandleFunc("POST /api/students", student.New())
 
 	// Let's Setup our Server & then Run it.
 	server := http.Server{
@@ -50,6 +49,7 @@ func main() {
 
 	<-done
 
+	// Gracefully Shutdown the Server
 	slog.Info("Shutting down the server...")
 
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
